@@ -1,0 +1,5 @@
+{
+  "name": "manga-look",
+  "owner": { "name": "henoc" },
+  "plugins": [{ "name": "manga-look", "source": "./" }]
+}

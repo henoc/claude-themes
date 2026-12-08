@@ -1,0 +1,26 @@
+# manga-look
+
+Claude デスクトップアプリの見た目をカラー漫画風にする mod（Claude Code のプラグイン）です。
+
+- 自分のメッセージは青い線の丸い吹き出し、Claude の返答はマゼンタの線で稲妻形の尻尾がついた吹き出しになります。
+- 背景はプロセスシアン 1 色の平網（同じ大きさの点を約 16° 傾けて並べた網点）です。
+- ライトモードとダークモードの両方に対応しています。
+- ターミナルの Claude Code ではテーマは描かれないので、見た目は変わりません。
+
+## インストール
+
+ターミナルの Claude Code のプロンプトで:
+
+```
+/plugin install manga-look --marketplace henoc/manga-look
+```
+
+シェルから:
+
+```bash
+claude plugin install manga-look --marketplace henoc/manga-look
+```
+
+デスクトップアプリでは `/plugin` が使えないので、プロンプト欄の横の + から Plugins を開き、Add marketplace に `henoc/manga-look` を入れてから Add plugin で追加します。
+
+このリポジトリは private です。インストールできるのは GitHub でこのリポジトリを読める人だけで、その人のマシンに github.com 用の git の認証（SSH 鍵、または `gh auth login` のあとに `gh auth setup-git`）が入っている必要があります。インストール中に認証を聞かれることはありません。
