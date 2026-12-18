@@ -37,12 +37,13 @@ const { theme, problems } = makeColors({
 })
 
 // 吹き出しの地と文字はモードごとに変える(makeColors は受け取らないので後から足す)
+// 地は昼は真っ白、夜は surface-1。文字は主線(黒/白)とも地とも 3:1 以上離れる灰色にする(地とは 6.69 / 5.04、主線とは 3.14 / 3.19)
 const colors: ThemeColors = {
   ...theme,
   inputs: {
     ...theme.inputs,
-    light: { ...theme.inputs.light, 'bg-user-message': '#e6f2ff', 'text-user-message': '#000000', 'bg-assistant-message': '#fff0f6', 'text-assistant-message': '#000000' },
-    dark: { ...theme.inputs.dark, 'bg-user-message': '#162640', 'text-user-message': '#f7f6fb', 'bg-assistant-message': '#33172a', 'text-assistant-message': '#f7f6fb' },
+    light: { ...theme.inputs.light, 'bg-user-message': '#ffffff', 'text-user-message': '#5c5c5c', 'bg-assistant-message': '#ffffff', 'text-assistant-message': '#5c5c5c' },
+    dark: { ...theme.inputs.dark, 'bg-user-message': '#1b1926', 'text-user-message': '#8c889c', 'bg-assistant-message': '#1b1926', 'text-assistant-message': '#8c889c' },
   },
 }
 
@@ -69,13 +70,13 @@ const COLORS_ONLY: ThemeSetArgs = {
 }
 
 // 吹き出しは 64x80 の絵を 9 分割して伸ばす。本体の下端は y=50、尻尾は下の角の中に収める。
-// 線の色は両モードとも文字と 3:1 以上(青 3.97〜4.92、マゼンタ 4.19〜4.66)。満たさないと吹き出しごと無効になる。
+// fill の色はすべて文字と 3:1 以上ないと吹き出しごと無効になるので、主線は黒(夜は白)、人と Claude の色は fill の外の shadow でベタ影にする。
 const bubble = (
   shape: string,
   slice: [number, number, number, number],
   ground: ThemeStyleColor,
   ink: ThemeStyleColor,
-  line: ThemeStyleColor,
+  shade: ThemeStyleColor,
 ): ThemeMessageRule => ({
   color: ink,
   backgroundColor: ground,
@@ -85,10 +86,11 @@ const bubble = (
       slice,
       paths: [
         { d: shape, color: ground },
-        { d: shape, strokeWidth: 3, color: line },
+        { d: shape, strokeWidth: 3.5, color: 'text-primary' },
       ],
     },
   },
+  shadow: { x: 4, y: 4, color: shade }, // ぼかし 0 で、吹き出しの形どおりの右下のベタ影になる
   paddingTop: 14,
   paddingX: 22,
   paddingBottom: 42, // 尻尾のぶん下を空ける
@@ -106,7 +108,8 @@ const LOOK: ThemeSetArgs = {
     Heading: { fontWeight: 'bold', letterSpacing: 1, color: 'text-pro' },
     UserMessage: bubble(USER_SHAPE, [18, 30, 46, 18], 'bg-user-message', 'text-user-message', '#1f7ae0'),
     AssistantMessage: bubble(CLAUDE_SHAPE, [18, 18, 46, 30], 'bg-assistant-message', 'text-assistant-message', '#e0207a'),
-    ToolUse: { color: 'text-primary', backgroundColor: 'surface-2', borderColor: 'text-primary', borderWidth: 2, radius: 0, paddingX: 8 },
+    // アメコミの黄色いナレーション枠。地が明るいので文字は両モードとも黒
+    ToolUse: { color: '#000000', backgroundColor: '#ffe066', borderColor: 'text-primary', borderWidth: 2.5, radius: 0, paddingX: 10 },
   },
 }
 
