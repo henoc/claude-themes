@@ -22,7 +22,7 @@ node draw.mjs
 ## インストール
 
 ```
-/plugin install hermes-look --marketplace henoc/manga-look
+/plugin install hermes-look --marketplace henoc/claude-themes
 ```
 
 ほかの入れ方と、非公開リポジトリで必要な認証は[テーマ集の README](../README.md#インストール)にあります。

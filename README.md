@@ -12,16 +12,16 @@ Claude デスクトップアプリの見た目を変える mod（Claude Code の
 ターミナルの Claude Code のプロンプトで（`hermes-look` の部分は入れたいテーマの名前にします）:
 
 ```
-/plugin install hermes-look --marketplace henoc/manga-look
+/plugin install hermes-look --marketplace henoc/claude-themes
 ```
 
 シェルから:
 
 ```bash
-claude plugin install hermes-look --marketplace henoc/manga-look
+claude plugin install hermes-look --marketplace henoc/claude-themes
 ```
 
-デスクトップアプリでは `/plugin` が使えないので、プロンプト欄の横の + から Plugins を開き、Add marketplace に `henoc/manga-look` を入れてから Add plugin で追加します。
+デスクトップアプリでは `/plugin` が使えないので、プロンプト欄の横の + から Plugins を開き、Add marketplace に `henoc/claude-themes` を入れてから Add plugin で追加します。
 
 有効にするテーマは 1 つだけにします。複数を有効にすると、最後に設定されたテーマの配色が残ります。
 

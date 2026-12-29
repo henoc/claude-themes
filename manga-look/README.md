@@ -14,7 +14,7 @@ Claude デスクトップアプリの見た目をカラー漫画風にする mod
 ## インストール
 
 ```
-/plugin install manga-look --marketplace henoc/manga-look
+/plugin install manga-look --marketplace henoc/claude-themes
 ```
 
 ほかの入れ方と、非公開リポジトリで必要な認証は[テーマ集の README](../README.md#インストール)にあります。
