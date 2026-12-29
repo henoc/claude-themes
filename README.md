@@ -6,6 +6,7 @@ Claude デスクトップアプリの見た目を変える mod（Claude Code の
 |---|---|---|
 | [manga-look](manga-look/README.md) | カラー漫画風。シアンの平網の背景と、人と Claude で形の違う吹き出し | ライト、ダーク |
 | [hermes-look](hermes-look/README.md) | Hermes Agent のサイトに着想を得た非公式テーマ。濃紺の地に電気的な青の額縁と、銅版画風の杖 | ダークのみ |
+| [kokuban-look](kokuban-look/README.md) | アメリカの学校の黒板。休み時間に描き散らかしたチョークの落書きと、手描きのふきだし | ダークのみ |
 
 ## インストール
 

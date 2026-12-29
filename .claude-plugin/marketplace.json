@@ -3,6 +3,7 @@
   "owner": { "name": "henoc" },
   "plugins": [
     { "name": "manga-look", "source": "./manga-look" },
-    { "name": "hermes-look", "source": "./hermes-look" }
+    { "name": "hermes-look", "source": "./hermes-look" },
+    { "name": "kokuban-look", "source": "./kokuban-look" }
   ]
 }
