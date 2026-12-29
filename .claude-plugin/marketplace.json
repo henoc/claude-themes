@@ -1,5 +1,8 @@
 {
-  "name": "manga-look",
+  "name": "henoc-themes",
   "owner": { "name": "henoc" },
-  "plugins": [{ "name": "manga-look", "source": "./" }]
+  "plugins": [
+    { "name": "manga-look", "source": "./manga-look" },
+    { "name": "hermes-look", "source": "./hermes-look" }
+  ]
 }

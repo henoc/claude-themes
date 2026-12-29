@@ -1,30 +1,34 @@
-# manga-look
+# Claude のテーマ集
 
-Claude デスクトップアプリの見た目をカラー漫画風にする mod（Claude Code のプラグイン）です。
+Claude デスクトップアプリの見た目を変える mod（Claude Code のプラグイン）を集めたリポジトリです。1 フォルダが 1 テーマで、好きなものだけ入れられます。
 
-![manga-look のイメージ。左がライトモード、右がダークモード。網点の背景の上に、青い線の丸い吹き出し、ツール実行の四角い枠、マゼンタの線で稲妻形の尻尾がついた吹き出しが並ぶ](docs/preview.png)
-
-※ ブラウザで描いたイメージです。実際のアプリの表示とは細部が違います。
-
-- 自分のメッセージは青い線の丸い吹き出し、Claude の返答はマゼンタの線で稲妻形の尻尾がついた吹き出しになります。
-- 背景はプロセスシアン 1 色の平網（同じ大きさの点を約 16° 傾けて並べた網点）です。
-- ライトモードとダークモードの両方に対応しています。
-- ターミナルの Claude Code ではテーマは描かれないので、見た目は変わりません。
+| テーマ | 見た目 | 配色 |
+|---|---|---|
+| [manga-look](manga-look/README.md) | カラー漫画風。シアンの平網の背景と、人と Claude で形の違う吹き出し | ライト、ダーク |
+| [hermes-look](hermes-look/README.md) | Hermes Agent のサイトに着想を得た非公式テーマ。濃紺の地に電気的な青の額縁と、銅版画風の杖 | ダークのみ |
 
 ## インストール
 
-ターミナルの Claude Code のプロンプトで:
+ターミナルの Claude Code のプロンプトで（`hermes-look` の部分は入れたいテーマの名前にします）:
 
 ```
-/plugin install manga-look --marketplace henoc/manga-look
+/plugin install hermes-look --marketplace henoc/manga-look
 ```
 
 シェルから:
 
 ```bash
-claude plugin install manga-look --marketplace henoc/manga-look
+claude plugin install hermes-look --marketplace henoc/manga-look
 ```
 
 デスクトップアプリでは `/plugin` が使えないので、プロンプト欄の横の + から Plugins を開き、Add marketplace に `henoc/manga-look` を入れてから Add plugin で追加します。
 
+有効にするテーマは 1 つだけにします。複数を有効にすると、最後に設定されたテーマの配色が残ります。
+
 このリポジトリは private です。インストールできるのは GitHub でこのリポジトリを読める人だけで、その人のマシンに github.com 用の git の認証（SSH 鍵、または `gh auth login` のあとに `gh auth setup-git`）が入っている必要があります。インストール中に認証を聞かれることはありません。
+
+## テーマを足す
+
+1. テーマの名前のフォルダを作り、`.claude-plugin/plugin.json` と `hooks/` を置く
+2. `.claude-plugin/marketplace.json` の `plugins` に 1 行足す
+3. 上の表に 1 行足す
